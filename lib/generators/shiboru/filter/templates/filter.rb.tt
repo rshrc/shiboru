@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+class <%= name %> < Shiboru::FilterSet
+  # Model is inferred from class name:
+  #   UserFilter           -> User
+  #   Profiles::UserFilter -> Profiles::User
+
+  # Base-table fields:
+  fields :id, :created_at, :updated_at
+  # fields :name, :age, ...
+
+  # Association fields as "assoc__field":
+  # related_fields :profile__city, :profile__state, :company__name
+
+  # Orderable fields:
+  orderable_fields :id, :created_at
+
+  # Custom named filter example (?active=true):
+  # filter :active do |scope, value, context:|
+  #   value.to_s == "true" ? scope.where(active: true) : scope
+  # end
+end

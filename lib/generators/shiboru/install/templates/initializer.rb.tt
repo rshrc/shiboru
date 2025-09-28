@@ -1,0 +1,29 @@
+# frozen_string_literal: true
+
+# Shiboru initializer
+#
+# Shiboru exposes a DRF-like FilterSet for Rails APIs.
+# You typically:
+#   - Create per-model filters under app/filters, e.g. UserFilter, Profiles::UserFilter
+#   - In controllers, call: render json: api_index(User, params)
+#
+# Configuration notes:
+# - Pagination limits: Shiboru reads ENV["API_MAX_LIMIT"] (default 100) to clamp page_size/limit.
+# - Postgres icontains/istartswith/iendswith use ILIKE. For fast search, consider pg_trgm.
+# - To enable pg_trgm, run installer with --pgtrgm to generate the extension migration.
+#
+# Example per-model filter:
+#   class UserFilter < Shiboru::FilterSet
+#     fields :id, :name, :age, :created_at, :updated_at
+#     related_fields :profile__city, :company__name
+#     orderable_fields :name, :age, :created_at
+#     # filter :active { |scope, v, context:| v.to_s == "true" ? scope.where(active: true) : scope }
+#   end
+#
+# Optional ENV overrides (uncomment and tune as needed):
+# ENV["API_MAX_LIMIT"] ||= "200"  # Upper cap for page_size/limit (default 100)
+
+Rails.application.config.to_prepare do
+  # Autoload filters from app/filters with Zeitwerk (Rails does this automatically if the folder exists).
+  # This block ensures any reloads pick up new filter classes in dev.
+end

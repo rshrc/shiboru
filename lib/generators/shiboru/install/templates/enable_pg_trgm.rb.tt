@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+class EnablePgTrgmExtension < ActiveRecord::Migration[7.0]
+  def up
+    return unless postgres?
+
+    enable_extension "pg_trgm" unless extension_enabled?("pg_trgm")
+  end
+
+  def down
+    return unless postgres?
+
+    disable_extension "pg_trgm" if extension_enabled?("pg_trgm")
+  end
+
+  private
+
+  def postgres?
+    # Works for Rails 6/7/8, and for multiple DBs (use connection for this DB)
+    connection.adapter_name.to_s.downcase.include?("postgres")
+  end
+end
